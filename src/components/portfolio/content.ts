@@ -1,5 +1,7 @@
 // Edit everything shown on the portfolio here.
 import portfolioPreview from "@/assets/portfolio-website-preview.jpeg.asset.json";
+import studentDashboardPreview from "@/assets/student-management-dashboard.webp.asset.json";
+import expenseDashboardPreview from "@/assets/expense-tracker-dashboard.webp.asset.json";
 
 export const profile = {
   name: "Your Name",
@@ -26,8 +28,8 @@ export type Project = { title: string; category: string; description: string; te
 // Add `image: <url>` to show a real preview instead of the numbered placeholder.
 export const projects: Project[] = [
   { title: "Personal Portfolio Website", category: "Web Design", description: "A modern and responsive portfolio website designed to showcase professional identity, technical skills, and creative work.", tech: ["React", "CSS3", "Responsive"], demo: "", source: "", image: portfolioPreview.url },
-  { title: "Student Management System", category: "Software", description: "A software project designed to organize and manage student-related information efficiently.", tech: ["Java", "SQL"], demo: "", source: "" },
-  { title: "Expense Tracker", category: "Application", description: "A simple application concept for organizing expenses and tracking financial records.", tech: ["Python", "SQLite"], demo: "", source: "" },
+  { title: "Student Management System", category: "Software", description: "A software project designed to organize and manage student-related information efficiently.", tech: ["Java", "SQL"], demo: "", source: "", image: studentDashboardPreview.url },
+  { title: "Expense Tracker", category: "Application", description: "A simple application concept for organizing expenses and tracking financial records.", tech: ["Python", "SQLite"], demo: "", source: "", image: expenseDashboardPreview.url },
 ];
 
 export const journey = [
