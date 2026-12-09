@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio
+- All editable portfolio copy lives in src/components/portfolio/content.ts — keeps content edits out of layout code.
+- Contact form uses a mailto fallback (no backend) — avoids fake success messages until a form backend is added.
