@@ -1,4 +1,6 @@
 // Edit everything shown on the portfolio here.
+import portfolioPreview from "@/assets/portfolio-website-preview.jpeg.asset.json";
+
 export const profile = {
   name: "Your Name",
   firstName: "Your",
@@ -19,10 +21,11 @@ export const skills = [
   { group: "Tools & Technologies", code: "04", items: [["Git", "⎇"], ["GitHub", "gh"], ["VS Code", "⌨"], ["Responsive Web Design", "▭"]] },
 ] as const;
 
-export type Project = { title: string; category: string; description: string; tech: string[]; demo: string; source: string };
+export type Project = { title: string; category: string; description: string; tech: string[]; demo: string; source: string; image?: string };
 // Leave demo/source empty until you have real URLs — the buttons will show "Link coming soon".
+// Add `image: <url>` to show a real preview instead of the numbered placeholder.
 export const projects: Project[] = [
-  { title: "Personal Portfolio Website", category: "Web Design", description: "A modern and responsive portfolio website designed to showcase professional identity, technical skills, and creative work.", tech: ["React", "CSS3", "Responsive"], demo: "", source: "" },
+  { title: "Personal Portfolio Website", category: "Web Design", description: "A modern and responsive portfolio website designed to showcase professional identity, technical skills, and creative work.", tech: ["React", "CSS3", "Responsive"], demo: "", source: "", image: portfolioPreview.url },
   { title: "Student Management System", category: "Software", description: "A software project designed to organize and manage student-related information efficiently.", tech: ["Java", "SQL"], demo: "", source: "" },
   { title: "Expense Tracker", category: "Application", description: "A simple application concept for organizing expenses and tracking financial records.", tech: ["Python", "SQLite"], demo: "", source: "" },
 ];

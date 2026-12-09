@@ -88,14 +88,25 @@ export function Projects() {
             <Reveal key={p.title}>
               <article className={`grid items-center gap-8 lg:grid-cols-12 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
                 <div className="group relative aspect-[16/10] overflow-hidden border border-cream/20 bg-primary lg:col-span-7">
-                  <div className="grid-lines absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-6 flex flex-col border border-cream/20 bg-ink/60 transition-transform duration-500 group-hover:-translate-y-1">
-                    <div className="flex gap-1.5 border-b border-cream/15 px-3 py-2">{[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-cream/30" />)}</div>
-                    <div className="flex flex-1 flex-col justify-end p-6">
-                      <span className="font-display text-6xl font-bold text-yellow/90 md:text-8xl">0{i + 1}</span>
-                      <span className="mt-2 font-mono text-xs text-cream/50">/{p.title.toLowerCase().replace(/\s+/g, "-")}</span>
-                    </div>
-                  </div>
+                  {p.image ? (
+                    <img
+                      src={p.image}
+                      alt={`${p.title} — project preview`}
+                      loading="lazy"
+                      className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <>
+                      <div className="grid-lines absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
+                      <div className="absolute inset-6 flex flex-col border border-cream/20 bg-ink/60 transition-transform duration-500 group-hover:-translate-y-1">
+                        <div className="flex gap-1.5 border-b border-cream/15 px-3 py-2">{[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-cream/30" />)}</div>
+                        <div className="flex flex-1 flex-col justify-end p-6">
+                          <span className="font-display text-6xl font-bold text-yellow/90 md:text-8xl">0{i + 1}</span>
+                          <span className="mt-2 font-mono text-xs text-cream/50">/{p.title.toLowerCase().replace(/\s+/g, "-")}</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
                 <div className="min-w-0 lg:col-span-5">
                   <p className="label-mono text-yellow">Project 0{i + 1} · {p.category}</p>
