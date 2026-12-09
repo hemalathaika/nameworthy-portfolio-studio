@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { profile } from "./content";
+import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
   return (
@@ -45,26 +46,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm lg:mt-8">
-          <div className="relative aspect-[4/5] border border-cream/25 bg-ink p-3">
-            <div className="grid-lines relative flex h-full flex-col items-center justify-center bg-primary">
-              <span className="font-display text-8xl font-bold text-cream/90">{profile.initials}</span>
-              <span className="label-mono mt-4 text-cream/50">[ profile photo ]</span>
-              {["left-2 top-2 border-l border-t","right-2 top-2 border-r border-t","left-2 bottom-2 border-l border-b","right-2 bottom-2 border-r border-b"].map((c) => (
-                <span key={c} className={`absolute size-5 border-yellow ${c}`} />
-              ))}
-            </div>
-            <span className="label-mono absolute -top-3 left-6 bg-primary px-2 text-cream/60">IMG_001.webp</span>
-          </div>
-
-          <div className="animate-float absolute -left-6 top-10 hidden border border-cream/20 bg-ink px-4 py-3 font-mono text-xs leading-relaxed text-cream/80 sm:block md:-left-16">
-            <span className="text-yellow">const</span> dev = {"{"}<br />
-            &nbsp;&nbsp;focus: <span className="text-yellow">"clean code"</span>,<br />
-            &nbsp;&nbsp;learning: <span className="text-yellow">true</span><br />
-            {"}"};
-          </div>
-          <div className="animate-float absolute -bottom-6 -right-3 border border-cream/20 bg-ink px-4 py-3 font-mono text-xs text-cream/80 md:-right-10" style={{ animationDelay: "2s" }}>
-            <span className="text-yellow">$</span> npm run build<br /><span className="text-cream/50">✓ ready in 0.8s</span>
-          </div>
+          <HeroVisual />
         </div>
       </div>
 

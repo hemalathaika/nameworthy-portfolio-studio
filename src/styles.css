@@ -163,11 +163,61 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 .animate-blink { animation: blink 1s steps(1) infinite; }
 .animate-spin-slow { animation: spin-slow 40s linear infinite; }
 
+/* Hero developer illustration: layered planes and restrained motion create depth without neon effects. */
+.hero-visual { isolation: isolate; }
+.hero-visual-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--cream) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--cream) 8%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, var(--ink) 20%, transparent 72%);
+}
+.hero-code-scene { perspective: 1100px; transform-style: preserve-3d; }
+.hero-code-backplane { transform: translate3d(-13px, -12px, -35px); }
+.hero-code-window {
+  box-shadow: 18px 24px 0 -12px color-mix(in oklab, var(--ink) 72%, transparent),
+    0 28px 60px -30px color-mix(in oklab, var(--ink) 92%, transparent);
+  transform: rotateX(7deg) rotateY(-11deg) rotateZ(2deg);
+  transform-style: preserve-3d;
+  animation: hero-window-float 7s ease-in-out infinite;
+}
+.hero-chip { box-shadow: 7px 8px 0 color-mix(in oklab, var(--ink) 55%, transparent); }
+.hero-chip-top { animation: hero-chip-float 6s ease-in-out infinite; }
+.hero-wire-shape { animation: hero-wire-float 9s ease-in-out infinite; }
+.hero-symbol { box-shadow: 7px 8px 0 color-mix(in oklab, var(--ink) 45%, transparent); }
+.hero-symbol-left { animation: hero-symbol-left 6.5s ease-in-out infinite; }
+.hero-symbol-right { animation: hero-symbol-right 7.5s ease-in-out infinite; }
+.hero-cube { filter: drop-shadow(10px 14px 0 color-mix(in oklab, var(--ink) 32%, transparent)); animation: hero-cube-float 8s ease-in-out infinite; }
+.hero-data-panel {
+  box-shadow: 9px 10px 0 var(--yellow);
+  transform: rotate(-2.5deg);
+  animation: hero-panel-float 7s ease-in-out infinite;
+}
+.hero-orbit-dash { animation: hero-dash-flow 18s linear infinite; }
+.hero-node { transform-box: fill-box; transform-origin: center; animation: hero-node-pulse 3.4s ease-in-out infinite; }
+.hero-data-bar { transform-origin: bottom; animation: hero-bar-pulse 3.6s ease-in-out infinite; }
+
+@keyframes hero-window-float {
+  0%, 100% { transform: rotateX(7deg) rotateY(-11deg) rotateZ(2deg) translate3d(0, 0, 0); }
+  50% { transform: rotateX(5deg) rotateY(-8deg) rotateZ(1deg) translate3d(0, -8px, 12px); }
+}
+@keyframes hero-chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes hero-wire-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(8px) rotate(5deg); } }
+@keyframes hero-symbol-left { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); } 50% { transform: translate3d(-5px, -9px, 0) rotate(-2deg); } }
+@keyframes hero-symbol-right { 0%, 100% { transform: translate3d(0, 0, 0) rotate(4deg); } 50% { transform: translate3d(5px, 8px, 0) rotate(1deg); } }
+@keyframes hero-cube-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes hero-panel-float { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(6px) rotate(-1deg); } }
+@keyframes hero-dash-flow { to { stroke-dashoffset: -140; } }
+@keyframes hero-node-pulse { 0%, 100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes hero-bar-pulse { 0%, 100% { transform: scaleY(.72); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
+
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-grid, .animate-float, .animate-blink, .animate-spin-slow { animation: none; }
+  .hero-code-window, .hero-chip-top, .hero-wire-shape, .hero-symbol-left, .hero-symbol-right,
+  .hero-cube, .hero-data-panel, .hero-orbit-dash, .hero-node, .hero-data-bar { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
