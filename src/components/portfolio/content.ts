@@ -1,7 +1,4 @@
 // Edit everything shown on the portfolio here.
-import portfolioPreview from "@/assets/portfolio-website-preview.jpeg.asset.json";
-import studentDashboardPreview from "@/assets/student-management-dashboard.webp.asset.json";
-import expenseDashboardPreview from "@/assets/expense-tracker-dashboard.webp.asset.json";
 
 export const profile = {
   name: "Your Name",
@@ -23,13 +20,45 @@ export const skills = [
   { group: "Tools & Technologies", code: "04", items: [["Git", "⎇"], ["GitHub", "gh"], ["VS Code", "⌨"], ["Responsive Web Design", "▭"]] },
 ] as const;
 
-export type Project = { title: string; category: string; description: string; tech: string[]; demo: string; source: string; image?: string };
-// Leave demo/source empty until you have real URLs — the buttons will show "Link coming soon".
-// Add `image: <url>` to show a real preview instead of the numbered placeholder.
+export type Project = {
+  title: string;
+  category: string;
+  description: string;
+  tech: string[];
+  demo: string;
+  source: string;
+  image?: string;
+};
+
+// Leave demo/source empty until you have real URLs.
 export const projects: Project[] = [
-  { title: "Personal Portfolio Website", category: "Web Design", description: "A modern and responsive portfolio website designed to showcase professional identity, technical skills, and creative work.", tech: ["React", "CSS3", "Responsive"], demo: "", source: "", image: portfolioPreview.url },
-  { title: "Student Management System", category: "Software", description: "A software project designed to organize and manage student-related information efficiently.", tech: ["Java", "SQL"], demo: "", source: "", image: studentDashboardPreview.url },
-  { title: "Expense Tracker", category: "Application", description: "A simple application concept for organizing expenses and tracking financial records.", tech: ["Python", "SQLite"], demo: "", source: "", image: expenseDashboardPreview.url },
+  {
+    title: "Personal Portfolio Website",
+    category: "Web Design",
+    description: "A modern and responsive portfolio website designed to showcase professional identity, technical skills, and creative work.",
+    tech: ["React", "CSS3", "Responsive"],
+    demo: "",
+    source: "",
+    image: "/images/portfolio-website-preview.jpeg",
+  },
+  {
+    title: "Student Management System",
+    category: "Software",
+    description: "A software project designed to organize and manage student-related information efficiently.",
+    tech: ["Java", "SQL"],
+    demo: "",
+    source: "",
+    image: "/images/student-management-dashboard.webp",
+  },
+  {
+    title: "Expense Tracker",
+    category: "Application",
+    description: "A simple application concept for organizing expenses and tracking financial records.",
+    tech: ["Python", "SQLite"],
+    demo: "",
+    source: "",
+    image: "/images/expense-tracker-dashboard.webp",
+  },
 ];
 
 export const journey = [
